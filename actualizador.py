@@ -208,12 +208,21 @@ APPS = [
 # coge el de versión más alta (orden natural: test10 > test9). Se añaden al final.
 HOSTED_PAYLOADS = [
     {
+        # Se mantiene el id "kstuff-fpkg" para que quien ya lo tenga instalado siga recibiendo actualizaciones.
         "id": "kstuff-fpkg",
-        "name": "kstuff (FPKG)",
-        "folder": "kstuff_fpkg",          # carpeta dentro de hosted/
+        "name": "kstuff (FPKG) hasta 11.60",
+        "folder": "kstuff_fpkg/Hasta11.60",   # carpeta dentro de hosted/
         "author": "comunidad",
         "category": "Sistema y Jailbreak",
         "description": "kstuff para firmware HASTA 11.60. Necesario para poder lanzar FPKG (juegos en formato PKG).",
+    },
+    {
+        "id": "kstuff-fpkg-12",
+        "name": "kstuff (FPKG) desde 12.00",
+        "folder": "kstuff_fpkg/Desde12.00",   # carpeta dentro de hosted/
+        "author": "comunidad",
+        "category": "Sistema y Jailbreak",
+        "description": "kstuff para firmware 12.00 O SUPERIOR. Necesario para poder lanzar FPKG (juegos en formato PKG).",
     },
 ]
 
@@ -487,6 +496,17 @@ def _fecha_fichero(ruta):
     """Fecha (AAAA-MM-DD) en que se subió el fichero: la del último commit de git que
     lo tocó. Si no hay git/historial, usa la fecha de modificación del fichero."""
     try:
+        # 1º: primer commit en que apareció ESTE contenido exacto (por su hash de git), en
+        # cualquier ruta: mover el fichero de carpeta no cambia su fecha, y un fichero nuevo
+        # parecido a otro no hereda la fecha del viejo. 2º: último commit que tocó la ruta.
+        blob = subprocess.run(["git", "hash-object", ruta],
+                              capture_output=True, text=True, timeout=15).stdout.strip()
+        if blob:
+            out = subprocess.run(["git", "log", f"--find-object={blob}", "--format=%cd", "--date=short"],
+                                 capture_output=True, text=True, timeout=30)
+            fechas = out.stdout.split()
+            if fechas:
+                return fechas[-1]
         out = subprocess.run(["git", "log", "-1", "--format=%cd", "--date=short", "--", ruta],
                              capture_output=True, text=True, timeout=15)
         fecha = out.stdout.strip()
