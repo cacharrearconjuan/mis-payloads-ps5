@@ -39,12 +39,12 @@ APPS = [
         "description": "Un servidor FTP sencillo para la PS5."
     },
     {
-        "id": "kstuff-lite", 
-        "author": "EchoStretch", 
-        "api": "https://api.github.com/repos/EchoStretch/kstuff-lite/releases",
-        "source": "https://github.com/EchoStretch/kstuff-lite/releases",
+        "id": "kstuff-ng",
+        "author": "EchoStretch",
+        "api": "https://api.github.com/repos/EchoStretch/kstuff-ng/releases",
+        "source": "https://github.com/EchoStretch/kstuff-ng/releases",
         "category": "Sistema y Jailbreak",
-        "description": "Versión ligera (Lite) de kstuff."
+        "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60."
     },
     {
         "id": "elf-arsenal", 
@@ -207,23 +207,25 @@ APPS = [
 # el checksum SHA-256 y usa la imagen de la carpeta como icono. Si dejas varios .elf,
 # coge el de versión más alta (orden natural: test10 > test9). Se añaden al final.
 HOSTED_PAYLOADS = [
-    {
-        # Se mantiene el id "kstuff-fpkg" para que quien ya lo tenga instalado siga recibiendo actualizaciones.
-        "id": "kstuff-fpkg",
-        "name": "kstuff (FPKG) hasta 11.60",
-        "folder": "kstuff_fpkg/Hasta11.60",   # carpeta dentro de hosted/
-        "author": "comunidad",
-        "category": "Sistema y Jailbreak",
-        "description": "kstuff para firmware HASTA 11.60. Necesario para poder lanzar FPKG (juegos en formato PKG).",
-    },
-    {
-        "id": "kstuff-fpkg-12",
-        "name": "kstuff (FPKG) desde 12.00",
-        "folder": "kstuff_fpkg/Desde12.00",   # carpeta dentro de hosted/
-        "author": "comunidad",
-        "category": "Sistema y Jailbreak",
-        "description": "kstuff para firmware 12.00 O SUPERIOR. Necesario para poder lanzar FPKG (juegos en formato PKG).",
-    },
+    # Desactivados el 30/11/2026: sustituidos por kstuff-ng. Sus ficheros siguen en
+    # hosted/kstuff_fpkg/; para volver a publicarlos, quita las '#' de estas líneas.
+    # {
+    #     # Se mantiene el id "kstuff-fpkg" para que quien ya lo tenga instalado siga recibiendo actualizaciones.
+    #     "id": "kstuff-fpkg",
+    #     "name": "kstuff (FPKG) hasta 11.60",
+    #     "folder": "kstuff_fpkg/Hasta11.60",   # carpeta dentro de hosted/
+    #     "author": "comunidad",
+    #     "category": "Sistema y Jailbreak",
+    #     "description": "kstuff para firmware HASTA 11.60. Necesario para poder lanzar FPKG (juegos en formato PKG).",
+    # },
+    # {
+    #     "id": "kstuff-fpkg-12",
+    #     "name": "kstuff (FPKG) desde 12.00",
+    #     "folder": "kstuff_fpkg/Desde12.00",   # carpeta dentro de hosted/
+    #     "author": "comunidad",
+    #     "category": "Sistema y Jailbreak",
+    #     "description": "kstuff para firmware 12.00 O SUPERIOR. Necesario para poder lanzar FPKG (juegos en formato PKG).",
+    # },
 ]
 
 # --- Formato de catálogo que entiende PS5 Payload Manager (ver CUSTOM_REPOSITORIES.md) ---
