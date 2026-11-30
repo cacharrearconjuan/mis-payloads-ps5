@@ -10,6 +10,7 @@ import zipfile
 import shutil
 import io
 import subprocess
+import time
 from datetime import datetime, timezone
 
 APPS = [
@@ -52,7 +53,9 @@ APPS = [
         "api": "https://git.etawen.dev/api/v1/repos/soniciso/elf-arsenal/releases",
         "source": "https://git.etawen.dev/soniciso/elf-arsenal/releases",
         "category": "Utilidades y Herramientas",
-        "description": "Varios payloads ELF empaquetados juntos."
+        "description": "Varios payloads ELF empaquetados juntos.",
+        # git.etawen.dev a ratos no deja descargar a programas: se sirve una copia desde hosted/mirror/.
+        "mirror": True
     },
     {
         "id": "garlic-savemgr", 
@@ -60,7 +63,9 @@ APPS = [
         "api": "https://git.etawen.dev/api/v1/repos/earthonion/garlic-savemgr/releases",
         "source": "https://git.etawen.dev/earthonion/garlic-savemgr/releases",
         "category": "Utilidades y Herramientas",
-        "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada."
+        "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada.",
+        # git.etawen.dev a ratos no deja descargar a programas: se sirve una copia desde hosted/mirror/.
+        "mirror": True
     },
     {
         "id": "Lapy-JB-Daemon", 
@@ -542,6 +547,22 @@ def escanear_payload_hosted(hp):
     icono = os.path.join(carpeta, imagenes[0]) if imagenes else ""
     return nombre, _version_desde_nombre(nombre), ruta, icono
 
+MIRROR_FOLDER = os.path.join(HOSTED_FOLDER, "mirror")
+
+def guardar_copia(app, nombre, datos):
+    """Guarda en hosted/mirror/<id>/ una copia del payload (borrando las versiones anteriores
+    de esa carpeta) y devuelve su URL en GitHub Pages."""
+    pid = slug(app['id'])
+    carpeta = os.path.join(MIRROR_FOLDER, pid)
+    os.makedirs(carpeta, exist_ok=True)
+    for f in os.listdir(carpeta):
+        if f != nombre:
+            os.remove(os.path.join(carpeta, f))
+    with open(os.path.join(carpeta, nombre), 'wb') as f:
+        f.write(datos)
+    print(f"    copia guardada en {carpeta}/{nombre}")
+    return f"{BASE_URL}/{HOSTED_FOLDER}/mirror/{urllib.parse.quote(pid)}/{urllib.parse.quote(nombre)}"
+
 def obtener_datos_api(app):
     url = app['api']
     try:
@@ -672,12 +693,26 @@ def obtener_datos_api(app):
                     if os.path.exists(zip_path):
                         os.remove(zip_path)
             else:
-                try:
-                    req_file = urllib.request.Request(url_descarga, headers={'User-Agent': 'Mozilla/5.0'})
-                    with urllib.request.urlopen(req_file) as r_file:
-                        checksum = hashlib.sha256(r_file.read()).hexdigest()
-                except Exception as e:
-                    pass
+                datos = None
+                for intento in range(3):
+                    try:
+                        req_file = urllib.request.Request(url_descarga, headers={'User-Agent': 'Mozilla/5.0'})
+                        with urllib.request.urlopen(req_file, timeout=60) as r_file:
+                            datos = r_file.read()
+                        if nombre_archivo.lower().endswith('.elf') and not datos.startswith(b'\x7fELF'):
+                            raise ValueError("lo descargado no es un ELF (¿página anti-robots?)")
+                        if not datos:
+                            raise ValueError("descarga vacía")
+                        break
+                    except Exception as e:
+                        datos = None
+                        print(f"    descarga fallida (intento {intento + 1}/3): {e}")
+                        if intento < 2:
+                            time.sleep(5 * (intento + 1))
+                if datos:
+                    checksum = hashlib.sha256(datos).hexdigest()
+                    if app.get('mirror'):
+                        url_descarga = guardar_copia(app, nombre_archivo, datos)
 
             icono_urls = candidatos_icono(app, headers, target_release)
             return version, nombre_archivo, url_descarga, last_update, checksum, icono_urls
@@ -688,10 +723,37 @@ def main():
     repo_data = []
     icons_catalog = {}
 
+    # Catálogo anterior: si un payload no se puede descargar/verificar (o su repositorio no
+    # responde), se mantiene su última versión verificada en vez de publicar una entrada rota.
+    anterior_payloads, anterior_iconos = {}, {}
+    try:
+        with open("payloads.json", encoding="utf-8") as f:
+            anterior_payloads = {p["id"]: p for p in json.load(f).get("payloads", [])}
+        with open("icons.json", encoding="utf-8") as f:
+            anterior_iconos = json.load(f).get("icons", {})
+    except (FileNotFoundError, json.JSONDecodeError, AttributeError):
+        pass
+
+    def reutilizar_anterior(pid, motivo):
+        prev = anterior_payloads.get(pid)
+        if not prev or not prev.get("checksum"):
+            return False
+        prev = dict(prev)
+        if prev.get("icon_key") in anterior_iconos:
+            icons_catalog[prev["icon_key"]] = anterior_iconos[prev["icon_key"]]
+        else:
+            prev.pop("icon_key", None)
+        repo_data.append(prev)
+        print(f" -> AVISO: {motivo}; se mantiene la última versión verificada ({prev.get('version')}).")
+        return True
+
     for app in APPS:
         print(f"Procesando {app['id']}...")
         version, nombre_archivo, url_descarga, last_update, checksum, icono_urls = obtener_datos_api(app)
 
+        if version and url_descarga and not checksum and \
+                reutilizar_anterior(slug(app['id']), f"no se pudo descargar {nombre_archivo} para verificarlo"):
+            continue
         if version and url_descarga:
             # Icono sacado del propio repositorio del payload; si no hay, el avatar de siempre.
             # Si todo falla, no se pone icon_key y el Payload Manager genera el suyo.
@@ -730,7 +792,7 @@ def main():
 
             repo_data.append(payload)
             print(f" -> OK: {version} ({nombre_archivo}) {'con icono' if icono else 'SIN ICONO'}")
-        else:
+        elif not reutilizar_anterior(slug(app['id']), "no se pudo consultar su repositorio"):
             print(f" -> ERROR: No se encontró versión válida.")
 
     # Payloads alojados en hosted/<folder>/: se detectan solos. Al final, debajo de todos.
