@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-11-30 05:56:09",
+    "last_updated": "2026-11-30 09:36:42",
     "payloads": [
         {
             "id": "pldmgr",
@@ -49,18 +49,18 @@
             "icon_key": "812b5db7e5285ba57cd54c92623768fc1d811f9a022becb47a4c53c9ec3bd5f4"
         },
         {
-            "id": "kstuff-lite",
-            "name": "kstuff-lite",
+            "id": "kstuff-ng",
+            "name": "kstuff-ng",
             "filename": "kstuff.elf",
-            "url": "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.11/kstuff.elf",
-            "source": "https://github.com/EchoStretch/kstuff-lite/releases",
-            "source_direct": "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.11/kstuff.elf",
+            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.00/kstuff.elf",
+            "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.00/kstuff.elf",
             "author": "EchoStretch",
-            "description": "Versión ligera (Lite) de kstuff.",
-            "last_update": "2026-09-20",
-            "version": "v1.11",
+            "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60.",
+            "last_update": "2026-11-30",
+            "version": "v1.00",
             "category": "Sistema y Jailbreak",
-            "checksum": "ab9a6cb4d3b1daf139d4d646e402b1cf569071acd64599c936d7a3a6164dc779",
+            "checksum": "bcd6374418c96c1c52cee0bc2d1940e45d997e4ecd4f81ef032db65ca9aa195c",
             "icon_key": "49cd69ed47b304e678b1d86fea32a13c895885c29d985e2cde3ea9effb4715d2"
         },
         {
@@ -261,16 +261,16 @@
         {
             "id": "ps5upload",
             "name": "ps5upload",
-            "filename": "ps5upload-13.0.9.elf",
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.0.9/ps5upload-13.0.9.elf",
+            "filename": "ps5upload-13.0.10.elf",
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.0.10/ps5upload-13.0.10.elf",
             "source": "https://github.com/phantomptr/ps5upload/releases",
-            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.0.9/ps5upload-13.0.9.elf",
+            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.0.10/ps5upload-13.0.10.elf",
             "author": "phantomptr",
             "description": "Helper de PS5 Upload: se usa con su app de PC o móvil para pasar juegos y homebrew a la PS5 más rápido.",
             "last_update": "2026-11-30",
-            "version": "v13.0.9",
+            "version": "v13.0.10",
             "category": "Utilidades y Herramientas",
-            "checksum": "e8c9ad42e763639a7b53b1c3ae3f55f5bbe041a03ecd0e2c9d0c935be01c434c",
+            "checksum": "1efef2b7784808e5f79e4391df2dbe781eb9127c4bca1c0c9020c82141275b57",
             "icon_key": "9ba377846d0c2376d52329bf589932a1075d855fed800d3042b61b58afd1fb2e"
         },
         {
@@ -317,36 +317,6 @@
             "category": "Utilidades y Herramientas",
             "checksum": "e29d2c8c3c1f8718af8706db09b845d3732cef22058931a8b5d590f530382cde",
             "icon_key": "df0158cbdf8e4b1ca61362879b42f0d2b883459d51795aa2ac31b691c4ac32b5"
-        },
-        {
-            "id": "kstuff-fpkg",
-            "name": "kstuff (FPKG) hasta 11.60",
-            "filename": "kstuff1.13-fpkg-dr-test8-rest.elf",
-            "url": "https://cacharrearconjuan.github.io/mis-payloads-ps5/hosted/kstuff_fpkg/Hasta11.60/kstuff1.13-fpkg-dr-test8-rest.elf",
-            "source": "https://cacharrearconjuan.github.io/mis-payloads-ps5",
-            "source_direct": "https://cacharrearconjuan.github.io/mis-payloads-ps5/hosted/kstuff_fpkg/Hasta11.60/kstuff1.13-fpkg-dr-test8-rest.elf",
-            "author": "comunidad",
-            "description": "kstuff para firmware HASTA 11.60. Necesario para poder lanzar FPKG (juegos en formato PKG).",
-            "last_update": "2026-11-04",
-            "version": "1.13-fpkg-dr-test8-rest",
-            "category": "Sistema y Jailbreak",
-            "checksum": "127332652374157b8ee0f5eb1128976f9055b88df5da89c0c54183e9c326fc7f",
-            "icon_key": "4ac5a20fc450abf356fe96f1086d2cca1ea0dad94b452085c2c539d7044717e7"
-        },
-        {
-            "id": "kstuff-fpkg-12",
-            "name": "kstuff (FPKG) desde 12.00",
-            "filename": "kstuff-1.15-dr-test6-stable.elf",
-            "url": "https://cacharrearconjuan.github.io/mis-payloads-ps5/hosted/kstuff_fpkg/Desde12.00/kstuff-1.15-dr-test6-stable.elf",
-            "source": "https://cacharrearconjuan.github.io/mis-payloads-ps5",
-            "source_direct": "https://cacharrearconjuan.github.io/mis-payloads-ps5/hosted/kstuff_fpkg/Desde12.00/kstuff-1.15-dr-test6-stable.elf",
-            "author": "comunidad",
-            "description": "kstuff para firmware 12.00 O SUPERIOR. Necesario para poder lanzar FPKG (juegos en formato PKG).",
-            "last_update": "2026-11-29",
-            "version": "1.15-dr-test6-stable",
-            "category": "Sistema y Jailbreak",
-            "checksum": "3e2d7b1b9eebc7fc8ee41f52c123037a26d37e9096a84188a9cc1a1fb51a2079",
-            "icon_key": "d77d4ae8f5953e91636b7927fc5dfb4c448971cb5d9f9e6457baa8f930567998"
         }
     ]
 }
