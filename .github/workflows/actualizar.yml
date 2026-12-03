@@ -2,10 +2,17 @@ name: Actualizador de Payloads
 
 on:
   schedule:
-    # Cada 2 horas en el minuto 23: GitHub retrasa o descarta las ejecuciones programadas
-    # en punto cuando hay mucha carga, y con 3 al día se perdían casi todas.
-    - cron: '23 */2 * * *'
+    # GitHub no garantiza los cron: con carga los retrasa o se los salta. Por eso se le dan
+    # muchas oportunidades (dos por hora, en minutos poco concurridos). Cada pasada dura
+    # un minuto y solo sube cambios si hay versiones nuevas.
+    - cron: '17 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
+
+# Si se lanzan dos a la vez (p. ej. al pulsar dos veces), la segunda espera a que acabe la primera.
+concurrency:
+  group: actualizar-payloads
+  cancel-in-progress: false
 
 jobs:
   generar-json:
