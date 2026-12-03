@@ -2,7 +2,9 @@ name: Actualizador de Payloads
 
 on:
   schedule:
-    - cron: '0 0,8,16 * * *'
+    # Cada 2 horas en el minuto 23: GitHub retrasa o descarta las ejecuciones programadas
+    # en punto cuando hay mucha carga, y con 3 al día se perdían casi todas.
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 
 jobs:
