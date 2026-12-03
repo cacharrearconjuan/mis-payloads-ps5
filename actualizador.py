@@ -47,25 +47,27 @@ APPS = [
         "category": "Sistema y Jailbreak",
         "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60."
     },
-    {
-        "id": "elf-arsenal", 
-        "author": "soniciso", 
-        "api": "https://git.etawen.dev/api/v1/repos/soniciso/elf-arsenal/releases",
-        "source": "https://git.etawen.dev/soniciso/elf-arsenal/releases",
-        "category": "Utilidades y Herramientas",
-        "description": "Varios payloads ELF empaquetados juntos.",
-        # git.etawen.dev a ratos no deja descargar a programas: se sirve una copia desde hosted/mirror/.
-        "mirror": True
-    },
+    # elf-arsenal desactivado: solo se publica en git.etawen.dev, cuyo filtro anti-robots
+    # impide que la PS5 lo descargue. Para volver a publicarlo, quita las '#'.
+    # {
+    #     "id": "elf-arsenal", 
+    #     "author": "soniciso", 
+    #     "api": "https://git.etawen.dev/api/v1/repos/soniciso/elf-arsenal/releases",
+    #     "source": "https://git.etawen.dev/soniciso/elf-arsenal/releases",
+    #     "category": "Utilidades y Herramientas",
+    #     "description": "Varios payloads ELF empaquetados juntos.",
+    #     # git.etawen.dev a ratos no deja descargar a programas: se sirve una copia desde hosted/mirror/.
+    #     "mirror": True
+    # },
     {
         "id": "garlic-savemgr", 
         "author": "earthonion", 
-        "api": "https://git.etawen.dev/api/v1/repos/earthonion/garlic-savemgr/releases",
-        "source": "https://git.etawen.dev/earthonion/garlic-savemgr/releases",
+        # Se coge de GitHub: git.etawen.dev tiene un filtro anti-robots que impide
+        # descargarlo a la PS5 y al Action. El autor publica lo mismo en ambos sitios.
+        "api": "https://api.github.com/repos/earthonion/garlic-savemgr/releases",
+        "source": "https://github.com/earthonion/garlic-savemgr/releases",
         "category": "Utilidades y Herramientas",
-        "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada.",
-        # git.etawen.dev a ratos no deja descargar a programas: se sirve una copia desde hosted/mirror/.
-        "mirror": True
+        "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada."
     },
     {
         "id": "Lapy-JB-Daemon", 
