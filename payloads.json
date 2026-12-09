@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-09 02:37:23",
+    "last_updated": "2026-12-09 16:38:42",
     "payloads": [
         {
             "id": "pldmgr",
@@ -187,15 +187,15 @@
             "id": "onionhen",
             "name": "onionHEN",
             "filename": "OnionHEN.elf",
-            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta3/OnionHEN.elf",
+            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
             "source": "https://github.com/aydencharles/onionHEN/releases",
-            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta3/OnionHEN.elf",
+            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta4/OnionHEN.elf",
             "author": "aydencharles",
             "description": "Homebrew Enabler (onionHEN) para PlayStation 5.",
-            "last_update": "2026-12-07",
-            "version": "v1.0.0-beta3",
+            "last_update": "2026-12-09",
+            "version": "v1.0.0-beta4",
             "category": "Sistema y Jailbreak",
-            "checksum": "a9c75ee700950cfc1ed29639b7a6200ae9b2c0c43e20c832f8f594c7e3b1f6d8",
+            "checksum": "3bc848afabb262ad35220dbe482bd5de16fbbf04c13369c1c5bfe1f3dffa68f0",
             "icon_key": "6a1eed4efce2f5baee0e4583a013131110ebc978a3a15c35295a48b942f2fd4d"
         },
         {
@@ -231,16 +231,16 @@
         {
             "id": "ps5-patchdl",
             "name": "ps5-patchdl",
-            "filename": "patchdl_0.3.13.elf",
-            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.13/patchdl_0.3.13.elf",
+            "filename": "patchdl_0.3.14.elf",
+            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.14/patchdl_0.3.14.elf",
             "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.13/patchdl_0.3.13.elf",
+            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.14/patchdl_0.3.14.elf",
             "author": "knutwurst",
             "description": "Busca, descarga e instala las actualizaciones oficiales de tus juegos de PS5 desde el navegador.",
-            "last_update": "2026-11-14",
-            "version": "v0.3.13",
+            "last_update": "2026-12-09",
+            "version": "v0.3.14",
             "category": "Utilidades y Herramientas",
-            "checksum": "257cce632b9ad701094dad3f8c0206ff87ab6b417415a57ebfd558c5ee3b0c50",
+            "checksum": "9fad5acfb60be984da6f401f559669153102fbb072f7f27de67ebed5161c1f10",
             "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
         },
         {
@@ -261,16 +261,16 @@
         {
             "id": "web-file-mgr",
             "name": "web-file-mgr",
-            "filename": "web-file-mgr-v1.15b.elf",
-            "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.15b/web-file-mgr-v1.15b.elf",
+            "filename": "web-file-mgr-v1.16.elf",
+            "url": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.16/web-file-mgr-v1.16.elf",
             "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
-            "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.15b/web-file-mgr-v1.15b.elf",
+            "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.16/web-file-mgr-v1.16.elf",
             "author": "owendswang",
             "description": "Gestor de archivos para PS5 con interfaz web.",
-            "last_update": "2026-12-07",
-            "version": "v1.15b",
+            "last_update": "2026-12-09",
+            "version": "v1.16",
             "category": "Utilidades y Herramientas",
-            "checksum": "3acdc0dd415ba6929fdca84d8c6698d92c72111847aae3f27c5a698d0235d8b5",
+            "checksum": "ffbcb33767ff746a6a756b2b2835b27b08e58678b054cab6f46fcb0769f15471",
             "icon_key": "46e33ca099f395a8581b00a6585703bc6ca8d6c01829d949c21b93f37cb39f13"
         },
         {
