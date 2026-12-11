@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-11 00:09:09",
+    "last_updated": "2026-12-11 14:41:57",
     "payloads": [
         {
             "id": "pldmgr",
@@ -187,15 +187,15 @@
             "id": "onionhen",
             "name": "onionHEN",
             "filename": "OnionHEN.elf",
-            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
             "source": "https://github.com/aydencharles/onionHEN/releases",
-            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta5/OnionHEN.elf",
+            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta6/OnionHEN.elf",
             "author": "aydencharles",
             "description": "Homebrew Enabler (onionHEN) para PlayStation 5.",
-            "last_update": "2026-12-10",
-            "version": "v1.0.0-beta5",
+            "last_update": "2026-12-11",
+            "version": "v1.0.0-beta6",
             "category": "Sistema y Jailbreak",
-            "checksum": "ee7335fc41cffdcd7702f0db141aaaba7c51fab96a1e485f6ec4f063e8bfa051",
+            "checksum": "59df71ea09c878cd881c64ab727c57894ae02f50ca1dab1652df52c8dde0c4b8",
             "icon_key": "6a1eed4efce2f5baee0e4583a013131110ebc978a3a15c35295a48b942f2fd4d"
         },
         {
@@ -246,16 +246,16 @@
         {
             "id": "ps5upload",
             "name": "ps5upload",
-            "filename": "ps5upload-13.1.26.elf",
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
+            "filename": "ps5upload-13.1.28.elf",
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf",
             "source": "https://github.com/phantomptr/ps5upload/releases",
-            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
+            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.28/ps5upload-13.1.28.elf",
             "author": "phantomptr",
             "description": "Helper de PS5 Upload: se usa con su app de PC o móvil para pasar juegos y homebrew a la PS5 más rápido.",
-            "last_update": "2026-12-10",
-            "version": "v13.1.26",
+            "last_update": "2026-12-11",
+            "version": "v13.1.28",
             "category": "Utilidades y Herramientas",
-            "checksum": "fdfd94e3ce1815476352b66e14280298053fa8e81c89e00716d1a81b6eec4191",
+            "checksum": "78b0f39a17cc46a8b6b077a7c315cb53d0f8734239c1e910e51391c467794b75",
             "icon_key": "04a82ad5b93126ed943e6cdd7c1e18478efc42ebd7c6149ff809949756aa2ca6"
         },
         {
