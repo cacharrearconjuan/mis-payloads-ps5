@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-14 22:35:29",
+    "last_updated": "2026-12-16 08:04:12",
     "payloads": [
         {
             "id": "pldmgr",
@@ -52,15 +52,15 @@
             "id": "kstuff-ng",
             "name": "kstuff-ng",
             "filename": "kstuff.elf",
-            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
+            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
             "source": "https://github.com/EchoStretch/kstuff-ng/releases",
-            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
+            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
             "author": "EchoStretch",
             "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60.",
-            "last_update": "2026-12-04",
-            "version": "v1.04",
+            "last_update": "2026-12-16",
+            "version": "v1.05",
             "category": "Sistema y Jailbreak",
-            "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00",
+            "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf",
             "icon_key": "49cd69ed47b304e678b1d86fea32a13c895885c29d985e2cde3ea9effb4715d2"
         },
         {
@@ -231,16 +231,16 @@
         {
             "id": "ps5-patchdl",
             "name": "ps5-patchdl",
-            "filename": "patchdl_0.3.16.elf",
-            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+            "filename": "patchdl_0.3.17.elf",
+            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
             "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.16/patchdl_0.3.16.elf",
+            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
             "author": "knutwurst",
             "description": "Busca, descarga e instala las actualizaciones oficiales de tus juegos de PS5 desde el navegador.",
-            "last_update": "2026-12-12",
-            "version": "v0.3.16",
+            "last_update": "2026-12-15",
+            "version": "v0.3.17",
             "category": "Utilidades y Herramientas",
-            "checksum": "2a8396ee08da771d6dca41a26d4a2242e12737ac2d37844b2f9ba9728b59bd40",
+            "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
             "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
         },
         {
