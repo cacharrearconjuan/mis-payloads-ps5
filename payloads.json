@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-16 18:56:34",
+    "last_updated": "2026-12-17 00:56:50",
     "payloads": [
         {
             "id": "pldmgr",
@@ -37,15 +37,15 @@
             "id": "ftpsrv",
             "name": "ftpsrv",
             "filename": "ftpsrv-ps5.elf",
-            "url": "https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.22/ftpsrv-ps5.elf",
+            "url": "https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.23/ftpsrv-ps5.elf",
             "source": "https://github.com/ps5-payload-dev/ftpsrv/releases",
-            "source_direct": "https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.22/ftpsrv-ps5.elf",
+            "source_direct": "https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.23/ftpsrv-ps5.elf",
             "author": "ps5-payload-dev",
             "description": "Un servidor FTP sencillo para la PS5.",
-            "last_update": "2026-11-08",
-            "version": "v0.22",
+            "last_update": "2026-12-16",
+            "version": "v0.23",
             "category": "Redes y Servidores",
-            "checksum": "41148c2c1cad1ea9e7cfde03e389fa918e3338e896d06167346de09adbdc8757",
+            "checksum": "93a20d6279e41af4a3d7c5d19edfa7954711a30e6dee921f7a33f3e447ef2ab9",
             "icon_key": "812b5db7e5285ba57cd54c92623768fc1d811f9a022becb47a4c53c9ec3bd5f4"
         },
         {
