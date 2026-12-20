@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-20 04:57:31",
+    "last_updated": "2026-12-20 10:48:56",
     "payloads": [
         {
             "id": "pldmgr",
@@ -246,16 +246,16 @@
         {
             "id": "ps5upload",
             "name": "ps5upload",
-            "filename": "ps5upload-13.1.47.elf",
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf",
+            "filename": "ps5upload-13.1.49.elf",
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.49/ps5upload-13.1.49.elf",
             "source": "https://github.com/phantomptr/ps5upload/releases",
-            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.47/ps5upload-13.1.47.elf",
+            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.49/ps5upload-13.1.49.elf",
             "author": "phantomptr",
             "description": "Helper de PS5 Upload: se usa con su app de PC o móvil para pasar juegos y homebrew a la PS5 más rápido.",
             "last_update": "2026-12-20",
-            "version": "v13.1.47",
+            "version": "v13.1.49",
             "category": "Utilidades y Herramientas",
-            "checksum": "4fbe7a1003aa3ab14192e77e98a607c8eb273365be7b12283be9dc4d59c85b31",
+            "checksum": "5fc9427d114fa318340ea83312eb869b2c0f0e332d5234cc40afde9e62526c5f",
             "icon_key": "04a82ad5b93126ed943e6cdd7c1e18478efc42ebd7c6149ff809949756aa2ca6"
         },
         {
