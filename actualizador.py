@@ -10,6 +10,7 @@ import zipfile
 import shutil
 import io
 import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
 
@@ -256,10 +257,20 @@ EXCLUDE_IMAGE_KEYWORDS = (
 CARPETAS_ICONO = ('assets', 'assets-app', 'asset', 'images', 'image', 'img', 'icons', 'icon',
                   'res', 'resources', 'media', 'logo', 'art', 'sce_sys', '.github', 'docs')
 
+# Límites de lectura HTTP y de binarios/zips
+MAX_JSON_BYTES = 10 * 1024 * 1024
+MAX_PAYLOAD_BYTES = 64 * 1024 * 1024
+
+def _leer_con_tope(stream, max_bytes):
+    datos = stream.read(max_bytes + 1)
+    if len(datos) > max_bytes:
+        raise ValueError(f"respuesta supera el límite de {max_bytes} bytes")
+    return datos
+
 def _api_json(url, headers, timeout=15):
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as res:
-        return json.loads(res.read().decode())
+        return json.loads(_leer_con_tope(res, MAX_JSON_BYTES).decode())
 
 def construir_raw_url(repo_api_url, default_branch, file_path):
     file_path = urllib.parse.quote(file_path.lstrip('/'))
@@ -387,19 +398,16 @@ def _leer(url_o_ruta, timeout=20):
     if url_o_ruta.startswith(("http://", "https://")):
         req = urllib.request.Request(url_o_ruta, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=timeout) as res:
-            return res.read(), res.headers.get("Content-Type", "")
+            return _leer_con_tope(res, MAX_JSON_BYTES), res.headers.get("Content-Type", "")
     with open(url_o_ruta, "rb") as f:
-        return f.read(), ""
+        return _leer_con_tope(f, MAX_JSON_BYTES), ""
 
 def _pillow():
-    """Pillow hace falta para redimensionar PNG/JPEG/WebP. Si no está, se instala sola."""
+    """Pillow hace falta para redimensionar PNG/JPEG/WebP."""
     try:
         from PIL import Image, ImageOps
-    except ImportError:
-        import subprocess, sys
-        print("    Pillow no está instalado: instalándolo...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
-        from PIL import Image, ImageOps
+    except ImportError as e:
+        raise ImportError("Pillow no está instalado (instálalo con: pip install -r requirements.txt)") from e
     return Image, ImageOps
 
 def _es_casi_cuadrada(ancho, alto):
@@ -565,28 +573,74 @@ def guardar_copia(app, nombre, datos):
     print(f"    copia guardada en {carpeta}/{nombre}")
     return f"{BASE_URL}/{HOSTED_FOLDER}/mirror/{urllib.parse.quote(pid)}/{urllib.parse.quote(nombre)}"
 
-def obtener_datos_api(app):
+def _extraer_de_zip(zip_path, extract_file=None, destino_dir=HOSTED_FOLDER):
+    """Extrae el payload válido de un zip priorizando extract_file y validando tamaño, nombre y ELF."""
+    with zipfile.ZipFile(zip_path, 'r') as zip_ref:
+        candidatos = [f for f in zip_ref.namelist() if f.lower().endswith(('.elf', '.bin'))]
+        elf_in_zip = None
+        if extract_file:
+            objetivo = os.path.basename(extract_file).lower()
+            elf_in_zip = next((f for f in candidatos if os.path.basename(f).lower() == objetivo), None)
+        if not elf_in_zip and candidatos:
+            elf_in_zip = candidatos[0]
+        if not elf_in_zip:
+            return None, ""
+
+        info = zip_ref.getinfo(elf_in_zip)
+        if info.file_size > MAX_PAYLOAD_BYTES:
+            raise ValueError(f"el archivo extraído supera el límite de {MAX_PAYLOAD_BYTES} bytes")
+
+        nuevo_nombre = os.path.basename(elf_in_zip)
+        if not nuevo_nombre or nuevo_nombre in (".", ".."):
+            raise ValueError(f"nombre de archivo extraído no válido: {elf_in_zip!r}")
+
+        with zip_ref.open(elf_in_zip) as source:
+            datos = _leer_con_tope(source, MAX_PAYLOAD_BYTES)
+        if not datos:
+            raise ValueError("archivo extraído vacío")
+        if nuevo_nombre.lower().endswith('.elf') and not datos.startswith(b'\x7fELF'):
+            raise ValueError("el archivo extraído no es un ELF válido")
+
+        os.makedirs(destino_dir, exist_ok=True)
+        ruta_final = os.path.join(destino_dir, nuevo_nombre)
+        tmp_final = ruta_final + ".tmp"
+        with open(tmp_final, 'wb') as target:
+            target.write(datos)
+        os.replace(tmp_final, ruta_final)
+        return nuevo_nombre, hashlib.sha256(datos).hexdigest()
+
+def _escribir_json_atomico(ruta, datos, indent=4):
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(datos, f, indent=indent, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, ruta)
+
+def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
     url = app['api']
+    anterior_payloads = anterior_payloads or {}
+    anterior_iconos = anterior_iconos or {}
     try:
         headers = {'User-Agent': 'Mozilla/5.0'}
         token = os.environ.get('GITHUB_TOKEN')
-        if token and "github.com" in url:
+        if token and url.startswith("https://api.github.com/"):
             headers['Authorization'] = f'Bearer {token}'
 
         latest_tag = None
-        if "github.com" in url:
+        if url.startswith("https://api.github.com/"):
             try:
                 url_latest = url.rstrip('/') + "/latest"
                 req_latest = urllib.request.Request(url_latest, headers=headers)
-                with urllib.request.urlopen(req_latest) as res_latest:
-                    latest_data = json.loads(res_latest.read().decode())
+                with urllib.request.urlopen(req_latest, timeout=20) as res_latest:
+                    latest_data = json.loads(_leer_con_tope(res_latest, MAX_JSON_BYTES).decode())
                     latest_tag = latest_data.get("tag_name")
             except urllib.error.HTTPError:
                 pass 
 
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req) as response:
-            releases = json.loads(response.read().decode())
+        with urllib.request.urlopen(req, timeout=20) as response:
+            releases = json.loads(_leer_con_tope(response, MAX_JSON_BYTES).decode())
             if not isinstance(releases, list):
                 releases = [releases]
 
@@ -670,37 +724,50 @@ def obtener_datos_api(app):
             url_descarga = elegido["url"]
             checksum = ""
 
+            # Caché por versión: evita descargar binarios ni consultar árbol/README/iconos
+            # cuando no ha cambiado la release ni el archivo (excluye .zip y mirror).
+            prev = anterior_payloads.get(slug(app['id']))
+            if (
+                prev
+                and not nombre_archivo.lower().endswith('.zip')
+                and not app.get('mirror')
+                and prev.get("version") == version
+                and prev.get("filename") == nombre_archivo
+                and prev.get("source_direct") == url_descarga
+                and prev.get("checksum")
+                and prev.get("icon_key") in anterior_iconos
+            ):
+                print("    (sin cambios: se reutilizan checksum e icono en caché)")
+                return version, nombre_archivo, url_descarga, last_update, prev["checksum"], None
+
+            if not url_descarga.startswith("https://"):
+                print(f"    AVISO: URL de descarga rechazada (no es https://): {url_descarga}")
+                return version, nombre_archivo, url_descarga, last_update, "", []
+
             if nombre_archivo.lower().endswith('.zip'):
-                os.makedirs(HOSTED_FOLDER, exist_ok=True)
-                zip_path = "temp.zip"
                 try:
-                    req_zip = urllib.request.Request(url_descarga, headers={'User-Agent': 'Mozilla/5.0'})
-                    with urllib.request.urlopen(req_zip) as resp_zip, open(zip_path, 'wb') as out_file:
-                        shutil.copyfileobj(resp_zip, out_file)
-                        
-                    with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-                        elf_in_zip = next((f for f in zip_ref.namelist() if f.lower().endswith(('.elf', '.bin'))), None)
-                        if elf_in_zip:
-                            nuevo_nombre = os.path.basename(elf_in_zip)
-                            ruta_final = os.path.join(HOSTED_FOLDER, nuevo_nombre)
-                            with zip_ref.open(elf_in_zip) as source, open(ruta_final, 'wb') as target:
-                                shutil.copyfileobj(source, target)
+                    with tempfile.TemporaryDirectory() as tmpdir:
+                        zip_path = os.path.join(tmpdir, "payload.zip")
+                        req_zip = urllib.request.Request(url_descarga, headers={'User-Agent': 'Mozilla/5.0'})
+                        with urllib.request.urlopen(req_zip, timeout=20) as resp_zip:
+                            zip_bytes = _leer_con_tope(resp_zip, MAX_PAYLOAD_BYTES)
+                        with open(zip_path, 'wb') as out_file:
+                            out_file.write(zip_bytes)
+
+                        nuevo_nombre, checksum = _extraer_de_zip(zip_path, extract_file=app.get("extract_file"))
+                        if nuevo_nombre:
                             nombre_archivo = nuevo_nombre
-                            url_descarga = f"https://cacharrearconjuan.github.io/mis-payloads-ps5/{HOSTED_FOLDER}/{nuevo_nombre}"
-                            with open(ruta_final, 'rb') as f_elf:
-                                checksum = hashlib.sha256(f_elf.read()).hexdigest()
-                    if os.path.exists(zip_path):
-                        os.remove(zip_path)
+                            url_descarga = f"{BASE_URL}/{HOSTED_FOLDER}/{urllib.parse.quote(nuevo_nombre)}"
                 except Exception as e:
-                    if os.path.exists(zip_path):
-                        os.remove(zip_path)
+                    print(f"    error procesando zip: {e}")
+                    checksum = ""
             else:
                 datos = None
                 for intento in range(3):
                     try:
                         req_file = urllib.request.Request(url_descarga, headers={'User-Agent': 'Mozilla/5.0'})
                         with urllib.request.urlopen(req_file, timeout=60) as r_file:
-                            datos = r_file.read()
+                            datos = _leer_con_tope(r_file, MAX_PAYLOAD_BYTES)
                         if nombre_archivo.lower().endswith('.elf') and not datos.startswith(b'\x7fELF'):
                             raise ValueError("lo descargado no es un ELF (¿página anti-robots?)")
                         if not datos:
@@ -751,27 +818,17 @@ def main():
 
     for app in APPS:
         print(f"Procesando {app['id']}...")
-        version, nombre_archivo, url_descarga, last_update, checksum, icono_urls = obtener_datos_api(app)
+        pid = slug(app['id'])
+        version, nombre_archivo, url_descarga, last_update, checksum, icono_urls = obtener_datos_api(
+            app, anterior_payloads, anterior_iconos
+        )
 
         if version and url_descarga and not checksum and \
-                reutilizar_anterior(slug(app['id']), f"no se pudo descargar {nombre_archivo} para verificarlo"):
+                reutilizar_anterior(pid, f"no se pudo descargar {nombre_archivo} para verificarlo"):
             continue
         if version and url_descarga:
-            # Icono sacado del propio repositorio del payload; si no hay, el avatar de siempre.
-            # Si todo falla, no se pone icon_key y el Payload Manager genera el suyo.
-            icono = ""
-            for cand, cuadrado in icono_urls:
-                if not cand:
-                    continue
-                try:
-                    icono = convertir_icono_a_data_uri(cand, exigir_cuadrado=cuadrado)
-                    print(f"    icono: {cand}")
-                    break
-                except Exception as e:
-                    print(f"    icono descartado ({cand}): {e}")
-
             payload = {
-                "id": slug(app['id']),
+                "id": pid,
                 "name": app['id'],
                 "filename": nombre_archivo,
                 "url": url_descarga,
@@ -784,17 +841,39 @@ def main():
                 "category": app.get('category', 'Utilidades y Herramientas'),
                 "checksum": checksum,
             }
-            if icono:
-                clave = hashlib.sha256(icono.encode()).hexdigest()
-                icons_catalog[clave] = icono
-                payload["icon_key"] = clave
+
+            icono = ""
+            if icono_urls is None:
+                # Reutilización directa de la caché por versión (sin red ni Pillow)
+                prev = anterior_payloads.get(pid)
+                clave_prev = prev.get("icon_key") if prev else None
+                if clave_prev and clave_prev in anterior_iconos:
+                    icons_catalog[clave_prev] = anterior_iconos[clave_prev]
+                    payload["icon_key"] = clave_prev
+                    icono = anterior_iconos[clave_prev]
+            else:
+                # Icono sacado del propio repositorio del payload; si no hay, el avatar de siempre.
+                # Si todo falla, no se pone icon_key y el Payload Manager genera el suyo.
+                for cand, cuadrado in icono_urls:
+                    if not cand:
+                        continue
+                    try:
+                        icono = convertir_icono_a_data_uri(cand, exigir_cuadrado=cuadrado)
+                        print(f"    icono: {cand}")
+                        break
+                    except Exception as e:
+                        print(f"    icono descartado ({cand}): {e}")
+                if icono:
+                    clave = hashlib.sha256(icono.encode()).hexdigest()
+                    icons_catalog[clave] = icono
+                    payload["icon_key"] = clave
 
             if nombre_archivo.lower().endswith('.zip') and 'extract_file' in app:
                 payload["extract_file"] = app['extract_file']
 
             repo_data.append(payload)
             print(f" -> OK: {version} ({nombre_archivo}) {'con icono' if icono else 'SIN ICONO'}")
-        elif not reutilizar_anterior(slug(app['id']), "no se pudo consultar su repositorio"):
+        elif not reutilizar_anterior(pid, "no se pudo consultar su repositorio"):
             print(f" -> ERROR: No se encontró versión válida.")
 
     # Payloads alojados en hosted/<folder>/: se detectan solos. Al final, debajo de todos.
@@ -855,15 +934,13 @@ def main():
             catalogo["last_updated"] = anterior.get("last_updated", catalogo["last_updated"])
     except (FileNotFoundError, json.JSONDecodeError):
         pass
-    with open("payloads.json", "w", encoding="utf-8") as f:
-        json.dump(catalogo, f, indent=4, ensure_ascii=False)
+    _escribir_json_atomico("payloads.json", catalogo, indent=4)
     # payloads_v2.json ya no se usa: si queda alguno viejo, se borra
     if os.path.exists("payloads_v2.json"):
         os.remove("payloads_v2.json")
 
     # icons.json con la forma {"icons": {clave: data URI}} que exige el Payload Manager
-    with open("icons.json", "w", encoding="utf-8") as f:
-        json.dump({"icons": icons_catalog}, f, indent=1, ensure_ascii=False)
+    _escribir_json_atomico("icons.json", {"icons": icons_catalog}, indent=1)
 
     sin_icono = [p["name"] for p in repo_data if "icon_key" not in p]
     print(f"\nGenerados payloads.json e icons.json ({len(icons_catalog)} iconos).")

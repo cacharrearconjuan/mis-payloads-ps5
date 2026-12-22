@@ -17,22 +17,27 @@ concurrency:
 jobs:
   generar-json:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
 
     steps:
       - name: Descargar mi repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           fetch-depth: 0   # historial completo: para saber la fecha en que se subió cada fichero de hosted/
 
       - name: Preparar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: pip
 
-      - name: Instalar Pillow (para redimensionar iconos)
-        run: pip install pillow
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas unitarias
+        run: python -m unittest discover -s tests
 
       - name: Ejecutar el script buscador
         env:
@@ -41,9 +46,12 @@ jobs:
 
       - name: Guardar los cambios (Commit)
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add payloads.json icons.json
+          if [ -d hosted ]; then
+            git add hosted
+          fi
           if git diff --cached --quiet; then
             echo "Sin cambios nuevos."
             exit 0
