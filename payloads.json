@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-25 01:54:08",
+    "last_updated": "2026-12-25 02:33:42",
     "payloads": [
         {
             "id": "pldmgr",
@@ -67,15 +67,15 @@
             "id": "garlic-savemgr",
             "name": "garlic-savemgr",
             "filename": "garlic-savemgr.elf",
-            "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk050/garlic-savemgr.elf",
+            "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf",
             "source": "https://github.com/earthonion/garlic-savemgr/releases",
-            "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk050/garlic-savemgr.elf",
+            "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf",
             "author": "earthonion",
             "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada.",
-            "last_update": "2026-12-24",
-            "version": "v2.0.8-sdk050",
+            "last_update": "2026-12-25",
+            "version": "v2.0.8-sdk-src",
             "category": "Utilidades y Herramientas",
-            "checksum": "17019fda76c51bcd149adee92b6641d82aa4d27b039e03b90093e2d7d38bf5e4",
+            "checksum": "40fc6f798d6d0bd40901ddf65e000d697b3955082b5b9258abf38fc5b93e65f2",
             "icon_key": "c886f7d44cf23e9755d0cddee628dfcbc3c9dec63d6c9023e45f5eeafac7c167"
         },
         {
