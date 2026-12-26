@@ -469,5 +469,87 @@ class TestCacheYZip(unittest.TestCase):
                 os.chdir(cwd)
 
 
+class TestCatalogo1442(unittest.TestCase):
+    def _app(self):
+        return {
+            "id": "demo-14",
+            "name": "Demo 14.xx",
+            "author": "u",
+            "api": "https://api.github.com/repos/u/demo/releases",
+            "source": "https://github.com/u/demo/releases",
+        }
+
+    def _urlopen(self, elf_bytes):
+        release = [{
+            "tag_name": "v2.0", "draft": False, "prerelease": False,
+            "published_at": "2026-12-25T00:00:00Z",
+            "assets": [{"name": "demo.elf", "browser_download_url": "https://github.com/u/demo/releases/download/v2.0/demo.elf"}],
+        }]
+
+        def fake(req, timeout=None):
+            url = req.full_url
+            if url.endswith("/latest"):
+                return _FakeResp(json.dumps(release[0]))
+            if url.endswith("/releases"):
+                return _FakeResp(json.dumps(release))
+            return _FakeResp(elf_bytes, "application/octet-stream")
+        return fake
+
+    def test_descarta_payload_sin_firma_1442(self):
+        elf = b"\x7fELF" + b"\x00" * 64 + bytes.fromhex("00002314")  # solo hasta 14.23
+        with mock.patch("urllib.request.urlopen", side_effect=self._urlopen(elf)), \
+                mock.patch.object(act, "candidatos_icono", return_value=[]):
+            res = act.obtener_datos_api(self._app(), firma_fw=act.FIRMA_FW_1442)
+        self.assertEqual(res, (None, None, None, None, None, None))
+
+    def test_acepta_payload_con_firma_1442(self):
+        elf = b"\x7fELF" + b"\x00" * 64 + act.FIRMA_FW_1442
+        with mock.patch("urllib.request.urlopen", side_effect=self._urlopen(elf)), \
+                mock.patch.object(act, "candidatos_icono", return_value=[]):
+            v, nombre, _u, _f, checksum, _ic = act.obtener_datos_api(self._app(), firma_fw=act.FIRMA_FW_1442)
+        self.assertEqual((v, nombre), ("v2.0", "demo.elf"))
+        self.assertEqual(checksum, hashlib.sha256(elf).hexdigest())
+
+    def test_sin_firma_no_se_comprueba(self):
+        elf = b"\x7fELF" + b"\x00" * 64
+        with mock.patch("urllib.request.urlopen", side_effect=self._urlopen(elf)), \
+                mock.patch.object(act, "candidatos_icono", return_value=[]):
+            v, _n, _u, _f, checksum, _ic = act.obtener_datos_api(self._app())
+        self.assertEqual(v, "v2.0")
+        self.assertTrue(checksum)
+
+    def test_generar_catalogo_aparte_usa_name_y_su_icons(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                with open("payloads.json", "w", encoding="utf-8") as f:
+                    f.write('{"intacto": true}')
+                with mock.patch.object(
+                    act, "obtener_datos_api",
+                    return_value=("v2.0", "demo.elf", "https://example.com/demo.elf", "2026-12-25", "abc", []),
+                ) as m:
+                    act.generar_catalogo([self._app()], [], "payloads_14.42.json", "icons_14.42.json",
+                                         "Repo 14.42", firma_fw=act.FIRMA_FW_1442)
+                self.assertEqual(m.call_args.kwargs.get("firma_fw"), act.FIRMA_FW_1442)
+                with open("payloads_14.42.json", encoding="utf-8") as f:
+                    salida = json.load(f)
+                self.assertEqual(salida["icons_url"], "icons_14.42.json")
+                self.assertEqual(salida["name"], "Repo 14.42")
+                self.assertEqual(salida["payloads"][0]["id"], "demo-14")
+                self.assertEqual(salida["payloads"][0]["name"], "Demo 14.xx")
+                self.assertTrue(os.path.exists("icons_14.42.json"))
+                with open("payloads.json", encoding="utf-8") as f:
+                    self.assertEqual(f.read(), '{"intacto": true}')
+            finally:
+                os.chdir(cwd)
+
+    def test_pegasus_fuera_y_ids_1442_unicos(self):
+        self.assertNotIn("pegasus-dl", [a["id"] for a in act.APPS])
+        ids = [act.slug(a["id"]) for a in act.APPS_1442]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(all(a["api"].startswith("https://api.github.com/repos/") for a in act.APPS_1442))
+
+
 if __name__ == "__main__":
     unittest.main()
