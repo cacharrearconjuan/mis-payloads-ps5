@@ -102,14 +102,15 @@ APPS = [
         "category": "Utilidades y Herramientas",
         "description": "Payload para la descarga y actualización automática del Payload Manager en PS5."
     },
-    {
-        "id": "pegasus-dl", 
-        "author": "pegasus-ps5", 
-        "api": "https://api.github.com/repos/pegasus-ps5/pegasus-dl/releases",
-        "source": "https://github.com/pegasus-ps5/pegasus-dl/releases",
-        "category": "Utilidades y Herramientas",
-        "description": "Herramienta de descarga pegasus-dl para PS5."
-    },
+    # pegasus-dl quitado del catálogo el 26/12/2026. Para volver a publicarlo, quita las '#'.
+    # {
+    #     "id": "pegasus-dl",
+    #     "author": "pegasus-ps5",
+    #     "api": "https://api.github.com/repos/pegasus-ps5/pegasus-dl/releases",
+    #     "source": "https://github.com/pegasus-ps5/pegasus-dl/releases",
+    #     "category": "Utilidades y Herramientas",
+    #     "description": "Herramienta de descarga pegasus-dl para PS5."
+    # },
     {
         "id": "ps5-webkit-autoloader", 
         "author": "itsPLK", 
@@ -207,6 +208,108 @@ APPS = [
         "asset_prefix": "LZ4-Game-Compressor"
     }
 ]
+
+# --- Catálogo aparte para firmware 14.00–14.42: payloads_14.42.json (+ icons_14.42.json) ---
+# No toca payloads.json. Cada payload descargado se comprueba antes de publicarlo: tiene que
+# llevar dentro la tabla de firmware de la 14.42 del SDK de PS5 (sin ella, el payload no
+# arranca en la 14.42). Si una versión nueva no la trae, se mantiene la última que sí la traía;
+# y si nunca la ha traído, ese payload no aparece hasta que el autor publique una que valga.
+# "name" es el nombre que se ve en el Payload Manager; los ids van distintos de los de
+# payloads.json cuando es otro payload (otro fork), para que no se mezclen si alguien tiene
+# los dos repositorios añadidos.
+APPS_1442 = [
+    {
+        "id": "elnino-autoloader-eymenhuda",
+        "name": "ElNino autoloader (eymenhuda)",
+        "author": "eymenhuda",
+        "api": "https://api.github.com/repos/eymenhuda/elnino-autoloader/releases",
+        "source": "https://github.com/eymenhuda/elnino-autoloader/releases",
+        "category": "Sistema y Jailbreak",
+        "description": "Autoloader sin conexión para 14.00–14.42: instala un icono en la pantalla de inicio que lanza el jailbreak ElNino y después tus payloads de autoload.txt (o el Payload Manager que lleva dentro).",
+        "asset_prefix": "eymenhuda-elninoautoloader",
+        # El autor resube el .elf a la misma release (mismo nombre y versión) cada vez que
+        # cambia algo: se descarga siempre para que el checksum no se quede viejo.
+        "sin_cache": True
+    },
+    {
+        "id": "elnino-autoloader-amrly02",
+        "name": "ElNino autoloader (amrly02)",
+        "author": "amrly02",
+        "api": "https://api.github.com/repos/amrly02/elnino-autoloader/releases",
+        "source": "https://github.com/amrly02/elnino-autoloader/releases",
+        "category": "Sistema y Jailbreak",
+        "description": "Autoloader de ElNino para 14.00–14.42: guarda el jailbreak en la consola para usarlo sin conexión y carga tus payloads de autoload.txt.",
+        "asset_prefix": "elnino-autoloader-installer"
+    },
+    {
+        "id": "kstuff-ng-14xx",
+        "name": "kstuff-ng 14.xx",
+        "author": "Fenix46",
+        # El repo se llamaba kstuff-ng-14.23; GitHub redirige, pero se usa ya el nombre nuevo.
+        "api": "https://api.github.com/repos/Fenix46/kstuff-ng-14.xx/releases",
+        "source": "https://github.com/Fenix46/kstuff-ng-14.xx/releases",
+        "category": "Sistema y Jailbreak",
+        "description": "kstuff-ng para firmware 14.xx (ElKerninoStuff), con soporte FPKG en 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 y 14.42.",
+        "asset_suffix": ".elf"
+    },
+    {
+        "id": "kstuff-ng-fastrace",
+        "name": "kstuff-ng fastrace",
+        "author": "eymenhuda",
+        "api": "https://api.github.com/repos/eymenhuda/kstuff-ng-fastrace/releases",
+        "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
+        "category": "Sistema y Jailbreak",
+        "description": "kstuff-ng 14.xx más rápido: instala los parches FPKG en unos 20 s en vez de unos 50. Probado en 14.00–14.42.",
+        "asset_suffix": ".elf"
+    },
+    {
+        "id": "ShadowMountPlus-14xx",
+        "name": "ShadowMountPlus 14.xx",
+        "author": "Fenix46",
+        "api": "https://api.github.com/repos/Fenix46/ShadowMountPlus-14.23/releases",
+        "source": "https://github.com/Fenix46/ShadowMountPlus-14.23/releases",
+        "category": "Utilidades y Herramientas",
+        "description": "ShadowMountPlus con soporte de firmware 14.00–14.42: monta automáticamente en segundo plano los juegos en imagen.",
+        # La release trae el .elf suelto y un .zip con todo; se coge el .elf. Si algún día
+        # solo viniera el .zip, se extrae a una carpeta propia para no pisar otros ficheros.
+        "asset_suffix": ".elf",
+        "extract_file": "shadowmountplus.elf",
+        "extract_dir": "hosted/fw14xx"
+    },
+    {
+        "id": "nexHEN",
+        "name": "nexHEN",
+        "author": "ItsJokerZz",
+        "api": "https://api.github.com/repos/ItsJokerZz/nexHEN/releases",
+        "source": "https://github.com/ItsJokerZz/nexHEN/releases",
+        "category": "Sistema y Jailbreak",
+        "description": "Homebrew Enabler (HEN) con su propio menú (nexHEN Toolbox), con soporte completo de 14.00 a 14.42.",
+        # La release trae nexHEN-PS5.elf y nexHEN-PS4.elf: se fuerza el de PS5.
+        "asset_prefix": "nexHEN-PS5"
+    },
+    {
+        "id": "nanoDNS",
+        "author": "drakmor",
+        "api": "https://api.github.com/repos/drakmor/nanoDNS/releases",
+        "source": "https://github.com/drakmor/nanoDNS/releases",
+        "category": "Redes y Servidores",
+        "description": "Un servidor DNS diminuto, rápido y seguro."
+    },
+    {
+        "id": "ftpsrv-ng",
+        "name": "ftpsrv (drakmor)",
+        "author": "drakmor",
+        "api": "https://api.github.com/repos/drakmor/ftpsrv/releases",
+        "source": "https://github.com/drakmor/ftpsrv/releases",
+        "category": "Redes y Servidores",
+        "description": "Servidor FTP para la PS5 (versión de drakmor, con soporte de 14.40 y 14.42).",
+        # Publica ftpsrv-ps5.elf y ftpsrv-ps4.elf, y siempre como prerelease.
+        "asset_prefix": "ftpsrv-ps5",
+        "allow_prerelease": True
+    },
+]
+# Firma de la 14.42 en la tabla de firmware del SDK de PS5 (0x14420000 en little-endian).
+FIRMA_FW_1442 = bytes.fromhex("00004214")
 
 # --- Payloads alojados en carpetas de hosted/ (no vienen de releases de GitHub) ---
 # Cada uno vive en su propia carpeta hosted/<folder>/. Para ACTUALIZAR no se toca el
@@ -617,7 +720,9 @@ def _escribir_json_atomico(ruta, datos, indent=4):
         os.fsync(f.fileno())
     os.replace(tmp, ruta)
 
-def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
+def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None, firma_fw=None):
+    """firma_fw: si se da (bytes), el payload descargado tiene que contenerla; si no, se
+    descarta esa versión (se usa para el catálogo de la 14.42)."""
     url = app['api']
     anterior_payloads = anterior_payloads or {}
     anterior_iconos = anterior_iconos or {}
@@ -731,6 +836,7 @@ def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
                 prev
                 and not nombre_archivo.lower().endswith('.zip')
                 and not app.get('mirror')
+                and not app.get('sin_cache')
                 and prev.get("version") == version
                 and prev.get("filename") == nombre_archivo
                 and prev.get("source_direct") == url_descarga
@@ -754,10 +860,20 @@ def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
                         with open(zip_path, 'wb') as out_file:
                             out_file.write(zip_bytes)
 
-                        nuevo_nombre, checksum = _extraer_de_zip(zip_path, extract_file=app.get("extract_file"))
+                        destino = app.get("extract_dir", HOSTED_FOLDER)
+                        nuevo_nombre, checksum = _extraer_de_zip(zip_path, extract_file=app.get("extract_file"),
+                                                                 destino_dir=destino)
                         if nuevo_nombre:
+                            if firma_fw:
+                                with open(os.path.join(destino, nuevo_nombre), "rb") as f_ext:
+                                    valido = firma_fw in f_ext.read()
+                                if not valido:
+                                    os.remove(os.path.join(destino, nuevo_nombre))
+                                    print(f"    DESCARTADO: {nuevo_nombre} ({version}) no trae soporte del firmware pedido")
+                                    return None, None, None, None, None, None
                             nombre_archivo = nuevo_nombre
-                            url_descarga = f"{BASE_URL}/{HOSTED_FOLDER}/{urllib.parse.quote(nuevo_nombre)}"
+                            ruta_web = "/".join(urllib.parse.quote(p) for p in destino.split("/") + [nuevo_nombre])
+                            url_descarga = f"{BASE_URL}/{ruta_web}"
                 except Exception as e:
                     print(f"    error procesando zip: {e}")
                     checksum = ""
@@ -778,6 +894,9 @@ def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
                         print(f"    descarga fallida (intento {intento + 1}/3): {e}")
                         if intento < 2:
                             time.sleep(5 * (intento + 1))
+                if datos and firma_fw and firma_fw not in datos:
+                    print(f"    DESCARTADO: {nombre_archivo} ({version}) no trae soporte del firmware pedido")
+                    return None, None, None, None, None, None
                 if datos:
                     checksum = hashlib.sha256(datos).hexdigest()
                     if app.get('mirror'):
@@ -789,6 +908,21 @@ def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None):
         return None, None, None, None, None, None
 
 def main():
+    # Catálogo principal (todos los firmwares que cubre cada payload)
+    generar_catalogo(APPS, HOSTED_PAYLOADS, "payloads.json", "icons.json", NOMBRE_REPO)
+    # payloads_v2.json ya no se usa: si queda alguno viejo, se borra
+    if os.path.exists("payloads_v2.json"):
+        os.remove("payloads_v2.json")
+    # Catálogo aparte para 14.00–14.42 (no toca el principal)
+    # Si este fallara por lo que sea, el principal ya está escrito y se sube igual.
+    print("\n=== Catálogo 14.42 ===")
+    try:
+        generar_catalogo(APPS_1442, [], "payloads_14.42.json", "icons_14.42.json",
+                         f"{NOMBRE_REPO} (14.00–14.42)", firma_fw=FIRMA_FW_1442)
+    except Exception as e:
+        print(f"ERROR generando el catálogo 14.42 (el principal no se ve afectado): {e}")
+
+def generar_catalogo(apps, hosted_payloads, salida_json, salida_iconos, nombre_repo, firma_fw=None):
     repo_data = []
     icons_catalog = {}
 
@@ -796,9 +930,9 @@ def main():
     # responde), se mantiene su última versión verificada en vez de publicar una entrada rota.
     anterior_payloads, anterior_iconos = {}, {}
     try:
-        with open("payloads.json", encoding="utf-8") as f:
+        with open(salida_json, encoding="utf-8") as f:
             anterior_payloads = {p["id"]: p for p in json.load(f).get("payloads", [])}
-        with open("icons.json", encoding="utf-8") as f:
+        with open(salida_iconos, encoding="utf-8") as f:
             anterior_iconos = json.load(f).get("icons", {})
     except (FileNotFoundError, json.JSONDecodeError, AttributeError):
         pass
@@ -816,12 +950,14 @@ def main():
         print(f" -> AVISO: {motivo}; se mantiene la última versión verificada ({prev.get('version')}).")
         return True
 
-    for app in APPS:
+    for app in apps:
         print(f"Procesando {app['id']}...")
         pid = slug(app['id'])
-        version, nombre_archivo, url_descarga, last_update, checksum, icono_urls = obtener_datos_api(
-            app, anterior_payloads, anterior_iconos
-        )
+        if firma_fw:
+            resultado = obtener_datos_api(app, anterior_payloads, anterior_iconos, firma_fw=firma_fw)
+        else:
+            resultado = obtener_datos_api(app, anterior_payloads, anterior_iconos)
+        version, nombre_archivo, url_descarga, last_update, checksum, icono_urls = resultado
 
         if version and url_descarga and not checksum and \
                 reutilizar_anterior(pid, f"no se pudo descargar {nombre_archivo} para verificarlo"):
@@ -829,7 +965,7 @@ def main():
         if version and url_descarga:
             payload = {
                 "id": pid,
-                "name": app['id'],
+                "name": app.get('name', app['id']),
                 "filename": nombre_archivo,
                 "url": url_descarga,
                 "source": app['source'],
@@ -877,7 +1013,7 @@ def main():
             print(f" -> ERROR: No se encontró versión válida.")
 
     # Payloads alojados en hosted/<folder>/: se detectan solos. Al final, debajo de todos.
-    for hp in HOSTED_PAYLOADS:
+    for hp in hosted_payloads:
         print(f"Procesando {hp['id']} (hosted)...")
         info = escanear_payload_hosted(hp)
         if not info:
@@ -919,31 +1055,28 @@ def main():
         print(f" -> OK: {version} ({nombre}) {'con icono' if icono else 'SIN ICONO'}")
 
     catalogo = {
-        "name": NOMBRE_REPO,
-        "icons_url": "icons.json",
+        "name": nombre_repo,
+        "icons_url": salida_iconos,
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
         "payloads": repo_data,
     }
-    # Si los payloads no han cambiado respecto al payloads.json anterior, se conserva su
+    # Si los payloads no han cambiado respecto al catálogo anterior, se conserva su
     # 'last_updated'. Así el fichero no cambia en cada ejecución y no se genera un commit
     # (ni un push) si no hay novedades reales.
     try:
-        with open("payloads.json", encoding="utf-8") as f:
+        with open(salida_json, encoding="utf-8") as f:
             anterior = json.load(f)
         if anterior.get("payloads") == repo_data:
             catalogo["last_updated"] = anterior.get("last_updated", catalogo["last_updated"])
     except (FileNotFoundError, json.JSONDecodeError):
         pass
-    _escribir_json_atomico("payloads.json", catalogo, indent=4)
-    # payloads_v2.json ya no se usa: si queda alguno viejo, se borra
-    if os.path.exists("payloads_v2.json"):
-        os.remove("payloads_v2.json")
+    _escribir_json_atomico(salida_json, catalogo, indent=4)
 
-    # icons.json con la forma {"icons": {clave: data URI}} que exige el Payload Manager
-    _escribir_json_atomico("icons.json", {"icons": icons_catalog}, indent=1)
+    # Iconos con la forma {"icons": {clave: data URI}} que exige el Payload Manager
+    _escribir_json_atomico(salida_iconos, {"icons": icons_catalog}, indent=1)
 
     sin_icono = [p["name"] for p in repo_data if "icon_key" not in p]
-    print(f"\nGenerados payloads.json e icons.json ({len(icons_catalog)} iconos).")
+    print(f"\nGenerados {salida_json} y {salida_iconos} ({len(icons_catalog)} iconos).")
     if sin_icono:
         print(f"AVISO: {len(sin_icono)} payloads sin icono: {', '.join(sin_icono)}")
 
