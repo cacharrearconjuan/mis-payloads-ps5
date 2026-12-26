@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-26 15:55:42",
+    "last_updated": "2026-12-26 16:53:47",
     "payloads": [
         {
             "id": "pldmgr",
@@ -139,21 +139,6 @@
             "icon_key": "eb8dc91d111f619aaf027749560f1bd31cf3d87cd9e78d284e733e17824db5a7"
         },
         {
-            "id": "pegasus-dl",
-            "name": "pegasus-dl",
-            "filename": "pegasus_dl.elf",
-            "url": "https://github.com/pegasus-ps5/pegasus-dl/releases/download/v1.11.0/pegasus_dl.elf",
-            "source": "https://github.com/pegasus-ps5/pegasus-dl/releases",
-            "source_direct": "https://github.com/pegasus-ps5/pegasus-dl/releases/download/v1.11.0/pegasus_dl.elf",
-            "author": "pegasus-ps5",
-            "description": "Herramienta de descarga pegasus-dl para PS5.",
-            "last_update": "2026-10-09",
-            "version": "v1.11.0",
-            "category": "Utilidades y Herramientas",
-            "checksum": "32b69c2089bb545abfabd04d5827444698f9c4f1bc4915d72247cb781e8c23d9",
-            "icon_key": "bb846936d1218a0d83450d35681cb69b7774f516458b11dc975a6694bc2c2e68"
-        },
-        {
             "id": "ps5-webkit-autoloader",
             "name": "ps5-webkit-autoloader",
             "filename": "webkit-autoloader-installer_v0.9.0.elf",
@@ -246,16 +231,16 @@
         {
             "id": "ps5upload",
             "name": "ps5upload",
-            "filename": "ps5upload-14.0.9.elf",
-            "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.9/ps5upload-14.0.9.elf",
+            "filename": "ps5upload-14.0.10.elf",
+            "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
             "source": "https://github.com/phantomptr/ps5upload/releases",
-            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.9/ps5upload-14.0.9.elf",
+            "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
             "author": "phantomptr",
             "description": "Helper de PS5 Upload: se usa con su app de PC o móvil para pasar juegos y homebrew a la PS5 más rápido.",
             "last_update": "2026-12-26",
-            "version": "v14.0.9",
+            "version": "v14.0.10",
             "category": "Utilidades y Herramientas",
-            "checksum": "ecb9af6a035af2d54e524414cc2bb322d3089ec7ff27c51da8a03f59f5430714",
+            "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
             "icon_key": "9ba377846d0c2376d52329bf589932a1075d855fed800d3042b61b58afd1fb2e"
         },
         {
