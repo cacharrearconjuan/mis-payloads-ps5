@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add payloads.json icons.json
+          git add payloads.json icons.json payloads_14.42.json icons_14.42.json
           if [ -d hosted ]; then
             git add hosted
           fi
