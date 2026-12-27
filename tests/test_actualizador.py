@@ -544,6 +544,35 @@ class TestCatalogo1442(unittest.TestCase):
             finally:
                 os.chdir(cwd)
 
+    def test_asset_name_exacto_y_estricto(self):
+        assets = ["kstuff-14xx.elf", "kstuff-14xx.elf.sha256", "kstuff.elf", "kstuff.elf.sha256"]
+        release = [{"tag_name": "v1.06", "draft": False, "prerelease": False,
+                    "published_at": "2026-12-26T00:00:00Z",
+                    "assets": [{"name": a, "browser_download_url": "https://github.com/E/k/releases/download/v1.06/" + a}
+                               for a in assets]}]
+        elf = b"\x7fELF" + b"\x00" * 64
+
+        def fake(req, timeout=None):
+            url = req.full_url
+            if url.endswith("/latest"):
+                return _FakeResp(json.dumps(release[0]))
+            if url.endswith("/releases"):
+                return _FakeResp(json.dumps(release))
+            return _FakeResp(elf, "application/octet-stream")
+
+        app = dict(self._app(), api="https://api.github.com/repos/E/k/releases")
+        with mock.patch("urllib.request.urlopen", side_effect=fake), \
+                mock.patch.object(act, "candidatos_icono", return_value=[]):
+            for nombre in ("kstuff.elf", "kstuff-14xx.elf"):
+                res = act.obtener_datos_api(dict(app, asset_name=nombre))
+                self.assertEqual(res[1], nombre)
+            res = act.obtener_datos_api(dict(app, asset_name="no-existe.elf"))
+        self.assertEqual(res, (None, None, None, None, None, None))
+        kstuff = {a["id"]: a for a in act.APPS}["kstuff-ng"]
+        self.assertEqual(kstuff["asset_name"], "kstuff.elf")
+        k14 = {a["id"]: a for a in act.APPS_1442}["kstuff-ng-14xx"]
+        self.assertEqual(k14["asset_name"], "kstuff-14xx.elf")
+
     def test_pegasus_fuera_y_ids_1442_unicos(self):
         self.assertNotIn("pegasus-dl", [a["id"] for a in act.APPS])
         ids = [act.slug(a["id"]) for a in act.APPS_1442]
