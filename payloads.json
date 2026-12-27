@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-26 16:53:47",
+    "last_updated": "2026-12-27 00:08:01",
     "payloads": [
         {
             "id": "pldmgr",
@@ -51,16 +51,16 @@
         {
             "id": "kstuff-ng",
             "name": "kstuff-ng",
-            "filename": "kstuff.elf",
-            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+            "filename": "kstuff-14xx.elf",
+            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
             "source": "https://github.com/EchoStretch/kstuff-ng/releases",
-            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
             "author": "EchoStretch",
             "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60.",
-            "last_update": "2026-12-16",
-            "version": "v1.05",
+            "last_update": "2026-12-26",
+            "version": "v1.06",
             "category": "Sistema y Jailbreak",
-            "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf",
+            "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
             "icon_key": "49cd69ed47b304e678b1d86fea32a13c895885c29d985e2cde3ea9effb4715d2"
         },
         {
