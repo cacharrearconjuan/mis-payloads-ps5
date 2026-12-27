@@ -257,16 +257,17 @@ APPS_1442 = [
         # La release trae kstuff.elf (1.00–13.60) y kstuff-14xx.elf: aquí va el de 14.xx.
         "asset_name": "kstuff-14xx.elf"
     },
-    {
-        "id": "kstuff-ng-fastrace",
-        "name": "kstuff-ng fastrace",
-        "author": "eymenhuda",
-        "api": "https://api.github.com/repos/eymenhuda/kstuff-ng-fastrace/releases",
-        "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
-        "category": "Sistema y Jailbreak",
-        "description": "kstuff-ng 14.xx más rápido: instala los parches FPKG en unos 20 s en vez de unos 50. Probado en 14.00–14.42.",
-        "asset_suffix": ".elf"
-    },
+    # kstuff-ng fastrace quitado del catálogo el 27/12/2026. Para volver a publicarlo, quita las '#'.
+    # {
+    #     "id": "kstuff-ng-fastrace",
+    #     "name": "kstuff-ng fastrace",
+    #     "author": "eymenhuda",
+    #     "api": "https://api.github.com/repos/eymenhuda/kstuff-ng-fastrace/releases",
+    #     "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
+    #     "category": "Sistema y Jailbreak",
+    #     "description": "kstuff-ng 14.xx más rápido: instala los parches FPKG en unos 20 s en vez de unos 50. Probado en 14.00–14.42.",
+    #     "asset_suffix": ".elf"
+    # },
     {
         "id": "ShadowMountPlus-14xx",
         "name": "ShadowMountPlus 14.xx",
