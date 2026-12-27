@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan (14.00–14.42)",
     "icons_url": "icons_14.42.json",
-    "last_updated": "2026-12-27 18:33:39",
+    "last_updated": "2026-12-27 19:12:05",
     "payloads": [
         {
             "id": "elnino-autoloader-eymenhuda",
@@ -32,21 +32,6 @@
             "category": "Sistema y Jailbreak",
             "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
             "icon_key": "49cd69ed47b304e678b1d86fea32a13c895885c29d985e2cde3ea9effb4715d2"
-        },
-        {
-            "id": "kstuff-ng-fastrace",
-            "name": "kstuff-ng fastrace",
-            "filename": "kstuff-ng-fastrace.elf",
-            "url": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases/download/kstuff-ng-fastrace-v1.0/kstuff-ng-fastrace.elf",
-            "source": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases",
-            "source_direct": "https://github.com/eymenhuda/kstuff-ng-fastrace/releases/download/kstuff-ng-fastrace-v1.0/kstuff-ng-fastrace.elf",
-            "author": "eymenhuda",
-            "description": "kstuff-ng 14.xx más rápido: instala los parches FPKG en unos 20 s en vez de unos 50. Probado en 14.00–14.42.",
-            "last_update": "2026-12-25",
-            "version": "kstuff-ng-fastrace-v1.0",
-            "category": "Sistema y Jailbreak",
-            "checksum": "20fcc7518c2d883bc7834f3707f68449fe4197d9f1f291d777c03ce25a9ffbc6",
-            "icon_key": "68b7299b359c17342aa7ac2819e85c8a188786415112d441c6db349b65c09f6d"
         },
         {
             "id": "shadowmountplus-14xx",
