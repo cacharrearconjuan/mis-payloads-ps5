@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan (14.00–14.42)",
     "icons_url": "icons_14.42.json",
-    "last_updated": "2026-12-26 16:54:02",
+    "last_updated": "2026-12-27 14:02:00",
     "payloads": [
         {
             "id": "elnino-autoloader-eymenhuda",
@@ -22,15 +22,15 @@
             "id": "kstuff-ng-14xx",
             "name": "kstuff-ng 14.xx",
             "filename": "kstuff.elf",
-            "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
+            "url": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.6/kstuff.elf",
             "source": "https://github.com/Fenix46/kstuff-ng-14.xx/releases",
-            "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.5/kstuff.elf",
+            "source_direct": "https://github.com/Fenix46/kstuff-ng-14.xx/releases/download/v0.1.6/kstuff.elf",
             "author": "Fenix46",
             "description": "kstuff-ng para firmware 14.xx (ElKerninoStuff), con soporte FPKG en 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 y 14.42.",
-            "last_update": "2026-12-26",
-            "version": "v0.1.5",
+            "last_update": "2026-12-27",
+            "version": "v0.1.6",
             "category": "Sistema y Jailbreak",
-            "checksum": "0c6c39e512a52aba6f5075dbb699a60aa76f9848e13e4f323e7f4115c577a7c2",
+            "checksum": "d9fed3a5a854c1b8a4dc24e5ad69e7fe4b33e60bda374d710b49d60f53dc74b9",
             "icon_key": "c24f403fec3e5fd32290610d57163aced5d5b3a73194a3d5896c44497429f317"
         },
         {
