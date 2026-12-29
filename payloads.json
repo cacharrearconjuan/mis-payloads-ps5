@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-29 04:58:58",
+    "last_updated": "2026-12-29 13:59:59",
     "payloads": [
         {
             "id": "pldmgr",
@@ -172,15 +172,15 @@
             "id": "onionhen",
             "name": "onionHEN",
             "filename": "OnionHEN.elf",
-            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta10/OnionHEN.elf",
+            "url": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf",
             "source": "https://github.com/aydencharles/onionHEN/releases",
-            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta10/OnionHEN.elf",
+            "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf",
             "author": "aydencharles",
             "description": "Homebrew Enabler (onionHEN) para PlayStation 5.",
-            "last_update": "2026-12-21",
-            "version": "v1.0.0-beta10",
+            "last_update": "2026-12-29",
+            "version": "v1.1.0",
             "category": "Sistema y Jailbreak",
-            "checksum": "5da49a32c9b555e075834224e10ef788bf6b8fb0978ddb7dac501795b2b0f44b",
+            "checksum": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
             "icon_key": "6a1eed4efce2f5baee0e4583a013131110ebc978a3a15c35295a48b942f2fd4d"
         },
         {
