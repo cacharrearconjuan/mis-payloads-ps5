@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2026-12-31 07:27:21",
+    "last_updated": "2026-12-31 18:43:20",
     "payloads": [
         {
             "id": "pldmgr",
@@ -216,16 +216,16 @@
         {
             "id": "ps5-patchdl",
             "name": "ps5-patchdl",
-            "filename": "patchdl_0.3.20.elf",
-            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
+            "filename": "patchdl_0.3.21.elf",
+            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.21/patchdl_0.3.21.elf",
             "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
+            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.21/patchdl_0.3.21.elf",
             "author": "knutwurst",
             "description": "Busca, descarga e instala las actualizaciones oficiales de tus juegos de PS5 desde el navegador.",
-            "last_update": "2026-12-28",
-            "version": "v0.3.20",
+            "last_update": "2026-12-31",
+            "version": "v0.3.21",
             "category": "Utilidades y Herramientas",
-            "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
+            "checksum": "8a1d995a10119e8832abff99a115b5024a0dda89e3d907e0eee9fae5e8513c97",
             "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
         },
         {
