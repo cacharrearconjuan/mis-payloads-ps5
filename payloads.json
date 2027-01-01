@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2027-01-01 03:17:54",
+    "last_updated": "2027-01-01 11:53:28",
     "payloads": [
         {
             "id": "pldmgr",
@@ -67,15 +67,15 @@
             "id": "garlic-savemgr",
             "name": "garlic-savemgr",
             "filename": "garlic-savemgr.elf",
-            "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.20/garlic-savemgr.elf",
+            "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.21/garlic-savemgr.elf",
             "source": "https://github.com/earthonion/garlic-savemgr/releases",
-            "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.20/garlic-savemgr.elf",
+            "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.21/garlic-savemgr.elf",
             "author": "earthonion",
             "description": "Descifrado/cifrado/exploración de partidas guardadas de PS5 con interfaz web integrada.",
             "last_update": "2027-01-01",
-            "version": "v2.0.20",
+            "version": "v2.0.21",
             "category": "Utilidades y Herramientas",
-            "checksum": "6d1679fd066813ef9d5defb1621b9fe57b311445efa66eafcd9fd8c695357a34",
+            "checksum": "4cb5cd6b8f186c99cd5f6bfbdacdd1b33d09d80e8ccdd199c3c565b3b295c41a",
             "icon_key": "c886f7d44cf23e9755d0cddee628dfcbc3c9dec63d6c9023e45f5eeafac7c167"
         },
         {
@@ -216,16 +216,16 @@
         {
             "id": "ps5-patchdl",
             "name": "ps5-patchdl",
-            "filename": "patchdl_0.3.21.elf",
-            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.21/patchdl_0.3.21.elf",
+            "filename": "patchdl_0.3.22.elf",
+            "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.22/patchdl_0.3.22.elf",
             "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.21/patchdl_0.3.21.elf",
+            "source_direct": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.22/patchdl_0.3.22.elf",
             "author": "knutwurst",
             "description": "Busca, descarga e instala las actualizaciones oficiales de tus juegos de PS5 desde el navegador.",
-            "last_update": "2026-12-31",
-            "version": "v0.3.21",
+            "last_update": "2027-01-01",
+            "version": "v0.3.22",
             "category": "Utilidades y Herramientas",
-            "checksum": "8a1d995a10119e8832abff99a115b5024a0dda89e3d907e0eee9fae5e8513c97",
+            "checksum": "a5948b62e618e790a1dfa50ee8d2cc11f9922ade5d1d5570549c15157c47b22b",
             "icon_key": "1c4ac040504d89e16705bff96a0f10eeba0c8d074fc5c2053b1747bcce210dc6"
         },
         {
