@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan",
     "icons_url": "icons.json",
-    "last_updated": "2027-01-02 15:34:24",
+    "last_updated": "2027-01-02 15:42:21",
     "payloads": [
         {
             "id": "pldmgr",
@@ -56,7 +56,7 @@
             "source": "https://github.com/EchoStretch/kstuff-ng/releases",
             "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.07/kstuff.elf",
             "author": "EchoStretch",
-            "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60.",
+            "description": "kstuff de nueva generación para firmware 1.00 a 14.42, con soporte FPKG integrado.",
             "last_update": "2027-01-02",
             "version": "v1.07",
             "category": "Sistema y Jailbreak",

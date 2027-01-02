@@ -1,7 +1,7 @@
 {
     "name": "Cacharrear con Juan (14.00–14.42)",
     "icons_url": "icons_14.42.json",
-    "last_updated": "2027-01-02 08:33:09",
+    "last_updated": "2027-01-02 15:42:29",
     "payloads": [
         {
             "id": "elnino-autoloader-eymenhuda",
@@ -20,17 +20,17 @@
         },
         {
             "id": "kstuff-ng-14xx",
-            "name": "kstuff-ng 14.xx",
-            "filename": "kstuff-14xx.elf",
-            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
+            "name": "kstuff-ng",
+            "filename": "kstuff.elf",
+            "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.07/kstuff.elf",
             "source": "https://github.com/EchoStretch/kstuff-ng/releases",
-            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff-14xx.elf",
+            "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.07/kstuff.elf",
             "author": "EchoStretch",
-            "description": "kstuff-ng oficial para firmware 14.00–14.42, con soporte FPKG.",
-            "last_update": "2026-12-26",
-            "version": "v1.06",
+            "description": "kstuff-ng oficial, compatible con firmware 1.00 a 14.42, con soporte FPKG.",
+            "last_update": "2027-01-02",
+            "version": "v1.07",
             "category": "Sistema y Jailbreak",
-            "checksum": "4774ca67f714d2ea2e26b7cd24f59ea949ecf51ecd3545908e84b903046df002",
+            "checksum": "3b74121ed706cb3181c1ff5c0c4b2951016aa89f943f676c5e87a91bcacebe43",
             "icon_key": "49cd69ed47b304e678b1d86fea32a13c895885c29d985e2cde3ea9effb4715d2"
         },
         {
