@@ -46,9 +46,9 @@ APPS = [
         "api": "https://api.github.com/repos/EchoStretch/kstuff-ng/releases",
         "source": "https://github.com/EchoStretch/kstuff-ng/releases",
         "category": "Sistema y Jailbreak",
-        "description": "kstuff de nueva generación para firmware 1.00 a 13.60, con soporte FPKG integrado para 12.00–13.60.",
-        # Desde la v1.06 la release trae kstuff.elf (1.00–13.60) y kstuff-14xx.elf (14.xx).
-        # Aquí va kstuff.elf; el de 14.xx va en payloads_14.42.json.
+        "description": "kstuff de nueva generación para firmware 1.00 a 14.42, con soporte FPKG integrado.",
+        # En la v1.06 había dos ficheros: kstuff.elf (1.00–13.60) y kstuff-14xx.elf (14.xx). Desde
+        # la v1.07 es uno solo, kstuff.elf, que vale de 1.00 a 14.42.
         "asset_name": "kstuff.elf"
     },
     # elf-arsenal desactivado: solo se publica en git.etawen.dev, cuyo filtro anti-robots
@@ -246,16 +246,17 @@ APPS_1442 = [
     },
     {
         "id": "kstuff-ng-14xx",
-        "name": "kstuff-ng 14.xx",
+        "name": "kstuff-ng",
         # Desde el 27/12/2026, el kstuff-ng oficial (antes era el fork de Fenix46). Se
         # mantiene el id para que quien ya lo tenga vea la actualización.
         "author": "EchoStretch",
         "api": "https://api.github.com/repos/EchoStretch/kstuff-ng/releases",
         "source": "https://github.com/EchoStretch/kstuff-ng/releases",
         "category": "Sistema y Jailbreak",
-        "description": "kstuff-ng oficial para firmware 14.00–14.42, con soporte FPKG.",
-        # La release trae kstuff.elf (1.00–13.60) y kstuff-14xx.elf: aquí va el de 14.xx.
-        "asset_name": "kstuff-14xx.elf"
+        "description": "kstuff-ng oficial, compatible con firmware 1.00 a 14.42, con soporte FPKG.",
+        # Desde la v1.07 hay un solo fichero para todo (kstuff.elf). Si el autor volviera a
+        # separarlos, se coge antes el de 14.xx. Siempre se comprueba que trae la 14.42.
+        "asset_name": ["kstuff-14xx.elf", "kstuff.elf"]
     },
     # kstuff-ng fastrace quitado del catálogo el 27/12/2026. Para volver a publicarlo, quita las '#'.
     # {
@@ -797,15 +798,16 @@ def obtener_datos_api(app, anterior_payloads=None, anterior_iconos=None, firma_f
             elegido = None
             # asset_name: nombre exacto del fichero. Es estricto: si la release no lo trae,
             # no se coge otro (se mantiene la última versión buena). Para repos que publican
-            # varios .elf parecidos, como kstuff-ng (kstuff.elf y kstuff-14xx.elf).
-            nombre_exacto = app.get('asset_name')
-            if nombre_exacto:
-                for exe in ejecutables_finales:
-                    if exe["nombre"].lower() == nombre_exacto.lower():
-                        elegido = exe
-                        break
+            # varios .elf parecidos, como kstuff-ng (kstuff.elf y kstuff-14xx.elf). Puede ser una
+            # lista: se coge el primero de ella que traiga la release.
+            nombres_exactos = app.get('asset_name')
+            if nombres_exactos:
+                if isinstance(nombres_exactos, str):
+                    nombres_exactos = [nombres_exactos]
+                por_nombre = {exe["nombre"].lower(): exe for exe in reversed(ejecutables_finales)}
+                elegido = next((por_nombre[n.lower()] for n in nombres_exactos if n.lower() in por_nombre), None)
                 if not elegido:
-                    print(f"    AVISO: la release {version} no trae '{nombre_exacto}'; no se coge otro fichero")
+                    print(f"    AVISO: la release {version} no trae '{' ni '.join(nombres_exactos)}'; no se coge otro fichero")
                     return None, None, None, None, None, None
             # asset_prefix: elige de forma determinista el asset cuyo nombre empieza por
             # este prefijo. Útil cuando hay varios .elf (web-file-mgr trae un helper) o

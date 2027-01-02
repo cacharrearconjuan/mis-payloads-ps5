@@ -567,11 +567,20 @@ class TestCatalogo1442(unittest.TestCase):
                 res = act.obtener_datos_api(dict(app, asset_name=nombre))
                 self.assertEqual(res[1], nombre)
             res = act.obtener_datos_api(dict(app, asset_name="no-existe.elf"))
-        self.assertEqual(res, (None, None, None, None, None, None))
+            self.assertEqual(res, (None, None, None, None, None, None))
+            # Con una lista, el primero de ella que traiga la release, sea cual sea el orden en que vengan
+            lista = {a["id"]: a for a in act.APPS_1442}["kstuff-ng-14xx"]["asset_name"]
+            self.assertEqual(act.obtener_datos_api(dict(app, asset_name=lista))[1], "kstuff-14xx.elf")
+            # v1.07: un solo fichero para todos los firmwares
+            release[0].update(tag_name="v1.07", assets=release[0]["assets"][2:])
+            self.assertEqual(act.obtener_datos_api(dict(app, asset_name=lista))[:2], ("v1.07", "kstuff.elf"))
+            # ...pero en el catálogo de 14.42 solo entra si de verdad trae la 14.42
+            firma = act.FIRMA_FW_1442
+            self.assertIsNone(act.obtener_datos_api(dict(app, asset_name=lista), firma_fw=firma)[0])
+            elf += firma
+            self.assertEqual(act.obtener_datos_api(dict(app, asset_name=lista), firma_fw=firma)[0], "v1.07")
         kstuff = {a["id"]: a for a in act.APPS}["kstuff-ng"]
         self.assertEqual(kstuff["asset_name"], "kstuff.elf")
-        k14 = {a["id"]: a for a in act.APPS_1442}["kstuff-ng-14xx"]
-        self.assertEqual(k14["asset_name"], "kstuff-14xx.elf")
 
     def test_pegasus_fuera_y_ids_1442_unicos(self):
         self.assertNotIn("pegasus-dl", [a["id"] for a in act.APPS])
